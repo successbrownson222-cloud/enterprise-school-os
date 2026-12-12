@@ -7,14 +7,21 @@ export default function LoginForm() {
   const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    if (!email.includes('@')) return setError('Please enter a valid email')
-    if (password.length < 6) return setError('Password must be at least 6 characters')
-    // Frontend demo login — backend will replace this later
-    localStorage.setItem('edumanage_user', email)
+  // Inside LoginForm.jsx, replace handleSubmit with this:
+async function handleSubmit(e) {
+  e.preventDefault()
+  try {
+    const res = await fetch('http://localhost:5000/api/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    })
+    const data = await res.json()
+    if (data.error) return setError(data.error)
+    localStorage.setItem('edumanage_token', data.token)
+    localStorage.setItem('edumanage_user', data.user.email)
     navigate('/dashboard')
-  }
+  } catch { setError('Gateway not running - start backend-node') }
+}
 
   return (
     <form onSubmit={handleSubmit}>
