@@ -1,9 +1,20 @@
 export default function AttendanceChart() {
+  const data = [
+    { day: 'Mon', pct: 94 },
+    { day: 'Tue', pct: 92 },
+    { day: 'Wed', pct: 89 },
+    { day: 'Thu', pct: 93 },
+    { day: 'Fri', pct: 90 },
+  ]
   return (
     <div className="chart-card">
-      <h3>Attendance This Week</h3>
-      <p>Mon: 94% | Tue: 92% | Wed: 90%</p>
-      <p>Thu: 93% | Fri: 92% | Sat: 89%</p>
+      <h3>📅 Attendance This Week</h3>
+      {data.map((d) => (
+        <div className="bar-row" key={d.day}>
+          <span>{d.day}</span>
+          <div className="bar" style={{ width: `${d.pct}%`, background: '#16a34a' }}>{d.pct}%</div>
+        </div>
+      ))}
     </div>
   )
 }
