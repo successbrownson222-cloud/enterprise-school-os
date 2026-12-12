@@ -8,14 +8,17 @@ export default function SignupForm() {
   const [password, setPassword] = useState('')
   const navigate = useNavigate()
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    if (!school || !name || !email || password.length < 6) return alert('Please fill all fields. Password min 6 chars.')
-    localStorage.setItem('edumanage_user', email)
-    localStorage.setItem('edumanage_school', school)
-    alert(`Welcome ${school}! Account created.`)
-    navigate('/dashboard')
-  }
+  async function handleSubmit(e) {
+  e.preventDefault()
+  const res = await fetch('http://localhost:5000/api/auth/signup', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ school, name, email, password }),
+  })
+  const data = await res.json()
+  if (data.error) return alert(data.error)
+  localStorage.setItem('edumanage_token', data.token)
+  navigate('/dashboard')
+}
 
   return (
     <form onSubmit={handleSubmit}>
