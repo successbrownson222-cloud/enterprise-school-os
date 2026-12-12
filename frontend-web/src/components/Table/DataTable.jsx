@@ -1,19 +1,13 @@
 export default function DataTable({ columns, rows }) {
   return (
-    <table className="data-table">
+    <table className="table">
       <thead>
-        <tr>
-          {columns.map((col) => (
-            <th key={col}>{col}</th>
-          ))}
-        </tr>
+        <tr>{columns.map((c) => <th key={c}>{c}</th>)}</tr>
       </thead>
       <tbody>
         {rows.map((row, i) => (
           <tr key={i}>
-            {Object.values(row).map((val, j) => (
-              <td key={j}>{val}</td>
-            ))}
+            {Object.values(row).map((val, j) => <td key={j}>{val}</td>)}
           </tr>
         ))}
       </tbody>
