@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: school_os
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  gateway:
+    build: ./backend-node
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+volumes:
+  pgdata:
