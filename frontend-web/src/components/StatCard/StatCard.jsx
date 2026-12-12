@@ -1,9 +1,9 @@
-export default function StatCard({ title, value, subtitle, color }) {
+export default function StatCard({ title, value, change }) {
   return (
-    <div className="stat-card" style={{ borderTop: `4px solid ${color}` }}>
-      <p className="stat-title">{title}</p>
-      <h2 className="stat-value">{value}</h2>
-      <p className="stat-sub">{subtitle}</p>
+    <div className="stat-card">
+      <p>{title}</p>
+      <h2>{value}</h2>
+      {change && <p style={{ color: '#16a34a' }}>{change}</p>}
     </div>
   )
 }
