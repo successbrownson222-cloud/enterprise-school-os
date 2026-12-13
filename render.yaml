@@ -1,5 +1,5 @@
 services: -
-     type: web
+    type: web
     name: enterprise-school-os-gateway
     env: node
     plan: free
