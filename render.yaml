@@ -1,5 +1,4 @@
 services:
-  # 1. NODE GATEWAY - Handles Login / Signup
     - type: web
     name: enterprise-school-os-gateway
     env: node
@@ -20,8 +19,6 @@ services:
         value: https://enterprise-school-os-java.onrender.com
             - key: PYTHON_URL
         value: https://enterprise-school-os-python.onrender.com
-
-  # 2. PYTHON AI + STATS
     - type: web
     name: enterprise-school-os-python
     env: python
@@ -34,8 +31,6 @@ services:
         fromDatabase:
           name: enterprise-school-os-db
           property: connectionString
-
-  # 3. JAVA CORE - Students, Exams, Fees
     - type: web
     name: enterprise-school-os-java
     env: docker
@@ -52,4 +47,4 @@ databases:
     - name: enterprise-school-os-db
     plan: free
     databaseName: schooldb
-    userName: schooluser
+    user: schooluser
