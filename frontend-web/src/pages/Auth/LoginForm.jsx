@@ -7,9 +7,10 @@ export default function LoginForm() {
   const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  // Inside LoginForm.jsx, replace handleSubmit with this:
-async function handleSubmit(e) {
+  async function handleSubmit(e) {
   e.preventDefault()
+  setError('')
+  setLoading(true)
   try {
     const res = await fetch('http://localhost:5000/api/auth/login', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -18,14 +19,18 @@ async function handleSubmit(e) {
     const data = await res.json()
     if (data.error) return setError(data.error)
     localStorage.setItem('edumanage_token', data.token)
-    localStorage.setItem('edumanage_user', data.user.email)
     navigate('/dashboard')
-  } catch { setError('Gateway not running - start backend-node') }
+  } catch (err) {
+    setError('Backend is not alive yet - Gateway on Render is not deployed. Try again after we deploy Render.')
+  } finally {
+    setLoading(false)
+  }
 }
 
   return (
     <form onSubmit={handleSubmit}>
-      {error && <p style={{ color: 'red', fontSize: '14px' }}>{error}</p>}
+      {error && <p style={{color: 'red', marginTop: 10}}>{error}</p>}
+{loading && <p>Connecting to server...</p>}
       <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" type="email" />
       <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" type="password" />
       <button type="submit">Login</button>
