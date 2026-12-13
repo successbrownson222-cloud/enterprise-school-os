@@ -13,27 +13,33 @@ import HostelPage from './pages/Hostel/HostelPage.jsx'
 import LibraryPage from './pages/Library/LibraryPage.jsx'
 import SettingsPage from './pages/Settings/SettingsPage.jsx'
 import SupportPage from './pages/Support/SupportPage.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public - No login needed */}
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/students" element={<StudentsPage />} />
-        <Route path="/academics" element={<AcademicsPage />} />
-        <Route path="/academics/exams" element={<ExamsPage />} />
-        <Route path="/academics/results" element={<ResultsPage />} />
-        <Route path="/academics/timetable" element={<TimetablePage />} />
-        <Route path="/finance" element={<FeesPage />} />
-        <Route path="/staff" element={<StaffPage />} />
-        <Route path="/hostel" element={<HostelPage />} />
-        <Route path="/library" element={<LibraryPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/support" element={<SupportPage />} />
-        <Route path="*" element={<Navigate to="/dashboard" />} />
+
+        {/* Protected - Must login first, else bounce to /login */}
+        <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+        <Route path="/students" element={<ProtectedRoute><StudentsPage /></ProtectedRoute>} />
+        <Route path="/academics" element={<ProtectedRoute><AcademicsPage /></ProtectedRoute>} />
+        <Route path="/academics/exams" element={<ProtectedRoute><ExamsPage /></ProtectedRoute>} />
+        <Route path="/academics/results" element={<ProtectedRoute><ResultsPage /></ProtectedRoute>} />
+        <Route path="/academics/timetable" element={<ProtectedRoute><TimetablePage /></ProtectedRoute>} />
+        <Route path="/finance" element={<ProtectedRoute><FeesPage /></ProtectedRoute>} />
+        <Route path="/staff" element={<ProtectedRoute><StaffPage /></ProtectedRoute>} />
+        <Route path="/hostel" element={<ProtectedRoute><HostelPage /></ProtectedRoute>} />
+        <Route path="/library" element={<ProtectedRoute><LibraryPage /></ProtectedRoute>} />
+        <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+        <Route path="/support" element={<ProtectedRoute><SupportPage /></ProtectedRoute>} />
+
+        {/* Anything else -> go to login */}
+        <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </BrowserRouter>
   )
