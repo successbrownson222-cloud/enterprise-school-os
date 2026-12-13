@@ -1,12 +1,12 @@
 services:
     - type: web
-    name: enterprise-school-os-gateway
-    env: node
-    plan: free
-    rootDir: backend-node
-    buildCommand: npm install
-    startCommand: npm start
-    envVars:
+     name: enterprise-school-os-gateway
+     env: node
+     plan: free
+     rootDir: backend-node
+     buildCommand: npm install
+     startCommand: npm start
+     envVars:
             - key: NODE_ENV
           value: production
             - key: DATABASE_URL
