@@ -1,12 +1,12 @@
-services: -
-    type: web
-    name: enterprise-school-os-gateway
-    env: node
-    plan: free
-    rootDir: backend-node
-    buildCommand: npm install
-    startCommand: npm start
-    envVars:
+services: 
+   - type: web
+   name: enterprise-school-os-gateway
+   env: node
+   plan: free
+   rootDir: backend-node
+   buildCommand: npm install
+   startCommand: npm start
+   envVars:
             - key: NODE_ENV
         value: production
             - key: DATABASE_URL
@@ -19,7 +19,7 @@ services: -
         value: https://enterprise-school-os-java.onrender.com
             - key: PYTHON_URL
         value: https://enterprise-school-os-python.onrender.com
-    type: web
+   - type: web
     name: enterprise-school-os-python
     env: python
     plan: free
@@ -31,7 +31,7 @@ services: -
         fromDatabase:
           name: enterprise-school-os-db
           property: connectionString
-    type: web
+   - type: web
     name: enterprise-school-os-java
     env: docker
     plan: free
