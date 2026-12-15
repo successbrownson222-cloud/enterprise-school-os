@@ -13,8 +13,8 @@ export default function Sidebar() {
       <NavLink to="/academics/timetable">🗓️ Timetable</NavLink>
       <NavLink to="/hostel">🏠 Hostel</NavLink>
       <NavLink to="/library">📚 Library</NavLink>
-     <NavLink to="/teachers">🏠 Teachers</NavLink>
-      <NavLink to="/parents">📚 Parents</NavLink>
+     <NavLink to="/teachers">👩‍🏫 Teachers</NavLink>
+      <NavLink to="/parents">👨‍👩‍👧 Parents</NavLink>
       <div style={{ marginTop: '40px', borderTop: '1px solid #334155', paddingTop: '16px' }}>
         <NavLink to="/settings">⚙️ Settings</NavLink>
         <NavLink to="/support">💬 Support</NavLink>
