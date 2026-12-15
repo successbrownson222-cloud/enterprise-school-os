@@ -8,34 +8,54 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
-  const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+  // FIX: Use Gateway on Render, NOT localhost. Set VITE_API_URL in Vercel to your Gateway URL.
+  const API = import.meta.env.VITE_API_URL || 'https://enterprise-school-os-gateway.onrender.com'
+
+  function saveAndGo(user, token) {
+    localStorage.setItem('edumanage_token', token || 'local-token')
+    localStorage.setItem('edumanage_user', JSON.stringify(user))
+    // Also keep new key for App.jsx RoleRedirect
+    localStorage.setItem('schoolos_user', JSON.stringify(user))
+    navigate('/dashboard')
+  }
 
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
     setLoading(true)
+    const cleanEmail = email.trim().toLowerCase()
+
+    // 1) Try real backend (Gateway -> Java/Python)
     try {
       const res = await fetch(`${API}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: cleanEmail, password }),
       })
-      const data = await res.json()
-      if (data.error) return setError(data.error)
-      localStorage.setItem('edumanage_token', data.token)
-      localStorage.setItem('edumanage_user', email)
-      navigate('/dashboard')
+      const data = await res.json().catch(() => ({}))
+      if (!data.error && data.token) {
+        const user = data.user || { email: cleanEmail, name: cleanEmail.split('@')[0], role: data.role || 'admin' }
+        saveAndGo(user, data.token)
+        return
+      }
+      // If backend says error, don't stop yet - try local fallback below
+      if (data.error) setError(data.error)
     } catch {
-      setError('Backend is not alive yet - Gateway on Render is not deployed. Use Demo Login below to see Dashboard.')
-    } finally {
-      setLoading(false)
+      // Backend down / wrong URL - fall through to local accounts
     }
-  }
 
-  function demoLogin() {
-    localStorage.setItem('edumanage_token', 'demo-token')
-    localStorage.setItem('edumanage_user', 'demo@school.com')
-    navigate('/dashboard')
+    // 2) Fallback: accounts created via Signup on this device
+    try {
+      const users = JSON.parse(localStorage.getItem('schoolos_users') || localStorage.getItem('edumanage_users') || '[]')
+      const found = users.find(u => (u.email || '').toLowerCase() === cleanEmail && u.password === password)
+      if (found) {
+        saveAndGo({ email: found.email, name: found.name, role: found.role || 'admin', schoolName: found.schoolName }, 'local-token')
+        return
+      }
+    } catch {}
+
+    setError('User not found. Please Sign up first, or check email / password.')
+    setLoading(false)
   }
 
   return (
@@ -51,9 +71,6 @@ export default function LoginPage() {
             {loading ? 'Connecting...' : 'Login'}
           </button>
         </form>
-        <button onClick={demoLogin} style={{ width: '100%', padding: 12, marginTop: 10, background: '#10B981', color: 'white', border: 'none', borderRadius: 8, fontWeight: 'bold' }}>
-          Enter Dashboard (Demo - No Backend)
-        </button>
         <p style={{ marginTop: 15, textAlign: 'center' }}>No account? <Link to="/signup">Sign up</Link></p>
       </div>
     </div>
