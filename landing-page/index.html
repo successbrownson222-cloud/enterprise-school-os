@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School OS — Run Your Whole School From One Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+:root{--blue:#0ea5e9;--dark:#020617;--text:#334155;--card:#f8fafc;--border:#e2e8f0}
+body{background:#fff;color:var(--text);line-height:1.6;overflow-x:hidden;transition:.3s}
+body.dark{background:#020617;color:#e2e8f0}
+body.dark .features, body.dark .pricing{background:#020617}
+body.dark .feat, body.dark .price-card, body.dark .card{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+body.dark .features h2, body.dark .feat h3, body.dark .pricing h2, body.dark .price-card h3{color:#fff}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;transition:.3s}
+nav.scrolled{background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.08);padding:12px 5%}
+body.dark nav.scrolled{background:#0f172a}
+.logo{font-size:24px;font-weight:800;color:#fff}.logo span{color:var(--blue)}
+nav.scrolled .logo, nav.scrolled .nav-links a{color:var(--dark)} body.dark nav.scrolled .logo, body.dark nav.scrolled .nav-links a{color:#fff}
+.nav-links{display:flex;gap:28px;list-style:none}.nav-links a{color:#e2e8f0;text-decoration:none;font-weight:600;font-size:15px}
+.btn{padding:12px 22px;border-radius:999px;border:none;cursor:pointer;font-weight:700}.btn-primary{background:var(--blue);color:#fff}.btn-white{background:#fff;color:var(--dark)}.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.hamburger{display:none;font-size:26px;background:none;border:none;color:#fff;cursor:pointer} nav.scrolled .hamburger{color:var(--dark)}
+.hero{background:radial-gradient(800px 500px at 80% 10%, #0ea5e9 0%, transparent 60%), var(--dark);color:#fff;padding:150px 5% 70px;text-align:center}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:.95;letter-spacing:-2px;font-weight:900;max-width:900px;margin:0 auto 20px}.hero h1 span{color:var(--blue)}
+.hero p{max-width:620px;margin:0 auto 30px;color:#cbd5e1;font-size:clamp(16px,2vw,19px)}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:28px;color:#fff}.hero-stats div small{color:#94a3b8}
+.dashboard{max-width:900px;margin:50px auto 0;background:#fff;color:var(--dark);border-radius:20px;padding:22px;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#e2e8f0;display:block}.dots i:first-child{background:#f87171}.dots i:nth-child(2){background:#facc15}.dots i:last-child{background:#22c55e}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#f8fafc;border-radius:14px;padding:18px}.card small{color:#64748b}.card b{font-size:26px;display:block;margin:4px 0}.card span{font-size:13px;color:#16a34a;font-weight:700}
+.features,.pricing{padding:70px 5%;max-width:1100px;margin:auto;text-align:center}.features h2,.pricing h2{font-size:clamp(28px,4vw,42px);color:var(--dark);letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;text-align:left}.feat{border:1px solid var(--border);border-radius:16px;padding:22px}.feat h3{margin:10px 0 6px;color:var(--dark)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;text-align:left}.price-card{border:1px solid var(--border);border-radius:18px;padding:24px}.price-card.popular{border:2px solid var(--blue);position:relative}.price-card.popular::before{content:"MOST POPULAR";position:absolute;top:-12px;left:20px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}.price-card b{font-size:32px;color:var(--dark)} body.dark .price-card b{color:#fff}.price-card ul{list-style:none;margin:16px 0}.price-card li{padding:6px 0}.price-card li::before{content:"✓ ";color:#16a34a;font-weight:800}
+.testi{max-width:700px;margin:40px auto 0;background:#f1f5f9;border-radius:16px;padding:24px} body.dark .testi{background:#0f172a}
+footer{padding:30px;text-align:center;color:#94a3b8;font-size:14px}
+@media(max-width:768px){.nav-links{position:fixed;inset:0 0 0 auto;width:75%;max-width:300px;background:#fff;flex-direction:column;padding:80px 30px;transform:translateX(100%);transition:.3s}body.dark .nav-links{background:#0f172a}.nav-links.open{transform:translateX(0)}.nav-links a{color:var(--dark);font-size:18px}body.dark .nav-links a{color:#fff}.hamburger{display:block}.nav-cta{display:none}.hero{padding-top:120px}.cards,.grid,.price-grid{grid-template-columns:1fr}.hero-stats{gap:20px}}
+</style>
+</head>
+<body>
+<nav id="navbar"><div class="logo">School<span>OS</span></div>
+<ul class="nav-links" id="navLinks"><li><a href="#">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Schools</a></li><li><a href="#">Contact</a></li></ul>
+<div style="display:flex;gap:10px;align-items:center"><button class="btn btn-white" id="darkBtn" style="padding:10px 14px">🌙</button><button class="btn btn-primary nav-cta">Get Started Free</button><button class="hamburger" id="hamburger">☰</button></div></nav>
+<header class="hero"><h1>Run Your Whole School From <span>One Dashboard.</span></h1><p>Students, Fees, Academics, Staff, Hostel & Library — School OS puts your entire school in your pocket. No paper. No stress. No wahala.</p>
+<div class="hero-btns"><button class="btn btn-primary">Start Free Trial →</button><button class="btn btn-outline">Watch Demo (2 mins)</button></div>
+<div class="hero-stats"><div><b>120+</b><small>Schools Using Us</small></div><div><b>45,000+</b><small>Students Managed</small></div><div><b>99.9%</b><small>Uptime</small></div></div>
+<div class="dashboard"><div class="dash-top"><div class="dots"><i></i><i></i><i></i></div><b>School OS Dashboard</b><span style="color:#16a34a;font-size:13px">● Live</span></div><div class="cards"><div class="card"><small>Total Students</small><b>1,248</b><span>↑ 12% this term</span></div><div class="card"><small>Fees Collected</small><b>₦4.2M</b><span>↑ 18% this term</span></div><div class="card"><small>Staff Present</small><b>42 / 48</b><span>87.5% today</span></div></div></div></header>
+<section class="features"><h2>Everything Your School Needs</h2><p>Built for Nigerian schools, by someone who understands them.</p><div class="grid"><div class="feat"><h3>📚 Academics</h3><p>Results, Timetable, Attendance & Exams in one place.</p></div><div class="feat"><h3>💰 Fees & Billing</h3><p>Paystack & Flutterwave payments, receipts, debtors list.</p></div><div class="feat"><h3>👨‍🏫 Staff & Hostel</h3><p>Staff records, Hostel allocation, Library & Transport.</p></div></div>
+<div class="testi"><p><i>"Since we moved to School OS, fee collection is 3x faster. Parents pay online, we see everything live."</i></p><p style="margin-top:10px"><b>— Mrs. Adebayo, Principal, Grace Hall Schools, Lagos</b></p></div></section>
+<section class="pricing" id="pricing"><h2>Simple Pricing For Every School</h2><p>Start free. Upgrade when you grow.</p><div class="price-grid">
+<div class="price-card"><h3>Starter</h3><b>Free</b><p>For small schools testing</p><ul><li>Up to 100 Students</li><li>Fees & Attendance</li><li>1 Admin User</li></ul><button class="btn btn-outline" style="color:#0ea5e9;border-color:#0ea5e9">Start Free</button></div>
+<div class="price-card popular"><h3>Growth</h3><b>₦15,000<span style="font-size:14px">/mo</span></b><p>For growing schools</p><ul><li>Up to 1,000 Students</li><li>All Features + Hostel</li><li>5 Admin Users</li><li>Paystack & Flutterwave</li></ul><button class="btn btn-primary">Start 14-Day Trial</button></div>
+<div class="price-card"><h3>Enterprise</h3><b>Custom</b><p>For school groups & 36 states</p><ul><li>Unlimited Students</li><li>Multi-Branch Dashboard</li><li>Dedicated Support</li></ul><button class="btn btn-outline" style="color:#0ea5e9;border-color:#0ea5e9">Contact Sales</button></div>
+</div></section>
+<footer>© 2026 School OS by Brownson Success. Built with HTML, CSS & JavaScript.</footer>
+<script>
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>{navLinks.classList.toggle('open');hamburger.textContent=navLinks.classList.contains('open')?'✕':'☰'});
+document.getElementById('darkBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');});
+</script>
+</body></html>
